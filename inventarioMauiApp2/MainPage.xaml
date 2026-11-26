@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="inventarioMauiApp2.MainPage"
+             BackgroundColor="#0F172A">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Border Grid.Row="0"
+                BackgroundColor="#1E293B"
+                StrokeThickness="0"
+                Margin="12,10,12,6"
+                Padding="14">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label Text="GESTIÓN DE PRODUCTOS"
+                       TextColor="#38BDF8"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+
+                    <Border BackgroundColor="#0F172A"
+                            Stroke="#334155"
+                            StrokeThickness="1"
+                            Padding="8,0">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+
+                        <Entry x:Name="TxtServerIp"
+                               Placeholder="IP del servidor"
+                               PlaceholderColor="#64748B"
+                               TextColor="#F8FAFC"
+                               Text="10.0.0.15"
+                               Keyboard="Url"
+                               FontSize="13" />
+                    </Border>
+
+                    <Button Grid.Column="1"
+                            Text="Conectar"
+                            Clicked="OnProbarConexionClicked"
+                            BackgroundColor="#0284C7"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="42" />
+
+                </Grid>
+
+                <!-- BOTÓN DASHBOARD -->
+
+                <Button Text="📊 VER DASHBOARD DE INVENTARIO"
+                        Clicked="OnAbrirReporteClicked"
+                        BackgroundColor="#7C3AED"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="45" />
+
+            </VerticalStackLayout>
+        </Border>
+
+        <ScrollView Grid.Row="1" Padding="12,0,12,12">
+
+            <VerticalStackLayout Spacing="12">
+
+                <Border BackgroundColor="#1E293B"
+                        StrokeThickness="0"
+                        Padding="14">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label x:Name="LblModoFormulario"
+                               Text="Nuevo Producto"
+                               TextColor="#94A3B8"
+                               FontSize="14"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="*, *"
+                              ColumnSpacing="8"
+                              RowDefinitions="Auto, Auto, Auto"
+                              RowSpacing="8">
+
+                            <Border Grid.Row="0"
+                                    Grid.ColumnSpan="2"
+                                    BackgroundColor="#0F172A"
+                                    Stroke="#334155">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+
+                                <Picker x:Name="PickerCategorias"
+                                        Title="Seleccione Categoría"
+                                        TitleColor="#64748B"
+                                        TextColor="#F8FAFC"
+                                        ItemDisplayBinding="{Binding Nombre}" />
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="0"
+                                    BackgroundColor="#0F172A"
+                                    Stroke="#334155"
+                                    Padding="8,0">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+
+                                <Entry x:Name="TxtCodigoBarras"
+                                       Placeholder="Cód. Barras"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="#F8FAFC" />
+                            </Border>
+
+                            <Border Grid.Row="1"
+                                    Grid.Column="1"
+                                    BackgroundColor="#0F172A"
+                                    Stroke="#334155"
+                                    Padding="8,0">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+
+                                <Entry x:Name="TxtNombre"
+                                       Placeholder="Nombre"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="#F8FAFC" />
+                            </Border>
+
+                            <Border Grid.Row="2"
+                                    Grid.Column="0"
+                                    BackgroundColor="#0F172A"
+                                    Stroke="#334155"
+                                    Padding="8,0">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+
+                                <Entry x:Name="TxtPrecio"
+                                       Placeholder="Precio (0.00)"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="#F8FAFC"
+                                       Keyboard="Numeric" />
+                            </Border>
+
+                            <Border Grid.Row="2"
+                                    Grid.Column="1"
+                                    BackgroundColor="#0F172A"
+                                    Stroke="#334155"
+                                    Padding="8,0">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+
+                                <Entry x:Name="TxtStock"
+                                       Placeholder="Stock"
+                                       PlaceholderColor="#64748B"
+                                       TextColor="#F8FAFC"
+                                       Keyboard="Numeric" />
+                            </Border>
+
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*, *"
+                              ColumnSpacing="8"
+                              Margin="0,4,0,0">
+
+                            <Button x:Name="BtnGuardar"
+                                    Grid.Column="0"
+                                    Text="Guardar"
+                                    Clicked="OnGuardarClicked"
+                                    BackgroundColor="#10B981"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="8" />
+
+                            <Button x:Name="BtnLimpiar"
+                                    Grid.Column="1"
+                                    Text="Limpiar / Cancelar"
+                                    Clicked="OnLimpiarClicked"
+                                    BackgroundColor="#475569"
+                                    TextColor="White"
+                                    CornerRadius="8" />
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border BackgroundColor="#1E293B"
+                        StrokeThickness="0"
+                        Padding="12">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="🔍 BÚSQUEDA DINÁMICA"
+                               TextColor="#38BDF8"
+                               FontSize="12"
+                               FontAttributes="Bold" />
+
+                        <Border BackgroundColor="#0F172A"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                Padding="10,0">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+
+                            <Entry x:Name="TxtBuscarGlobal"
+                                   Placeholder="Buscar por producto, código, categoría o ID..."
+                                   PlaceholderColor="#64748B"
+                                   TextColor="#F8FAFC"
+                                   TextChanged="OnBuscarGlobalTextChanged"
+                                   ClearButtonVisibility="WhileEditing"
+                                   FontSize="13" />
+
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="PRODUCTOS REGISTRADOS"
+                       TextColor="#38BDF8"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       Margin="4,6,0,2" />
+
+                <CollectionView x:Name="CvProductos"
+                                SelectionMode="None">
+
+                    <CollectionView.EmptyView>
+                        <Label Text="No se encontraron productos coincidentes."
+                               TextColor="#64748B"
+                               HorizontalOptions="Center"
+                               Margin="0,20" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border BackgroundColor="#1E293B"
+                                    Stroke="#334155"
+                                    StrokeThickness="1"
+                                    Margin="0,4"
+                                    Padding="12">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+
+                                <Grid ColumnDefinitions="*, Auto"
+                                      RowDefinitions="Auto, Auto">
+
+                                    <VerticalStackLayout Grid.Column="0"
+                                                         Grid.Row="0"
+                                                         Spacing="2">
+
+                                        <Label Text="{Binding Nombre}"
+                                               TextColor="#F8FAFC"
+                                               FontSize="15"
+                                               FontAttributes="Bold" />
+
+                                        <Label Text="{Binding CategoriaDetalle}"
+                                               TextColor="#94A3B8"
+                                               FontSize="12" />
+
+                                        <Label Text="{Binding CodigoBarras, StringFormat='Código: {0}'}"
+                                               TextColor="#64748B"
+                                               FontSize="11" />
+
+                                    </VerticalStackLayout>
+
+                                    <HorizontalStackLayout Grid.Column="0"
+                                                           Grid.Row="1"
+                                                           Spacing="14"
+                                                           Margin="0,4,0,0">
+
+                                        <Label Text="{Binding Precio, StringFormat='RD$ {0:F2}'}"
+                                               TextColor="#34D399"
+                                               FontAttributes="Bold"
+                                               FontSize="13" />
+
+                                        <Label Text="{Binding Stock, StringFormat='Stock: {0}'}"
+                                               TextColor="#38BDF8"
+                                               FontSize="13" />
+
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout Grid.Column="1"
+                                                           Grid.RowSpan="2"
+                                                           Spacing="6"
+                                                           VerticalOptions="Center">
+
+                                        <Button Text="✏️"
+                                                Clicked="OnEditarClicked"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="#334155"
+                                                TextColor="White"
+                                                CornerRadius="8"
+                                                WidthRequest="42"
+                                                HeightRequest="42"
+                                                Padding="0" />
+
+                                        <Button Text="🗑️"
+                                                Clicked="OnEliminarClicked"
+                                                CommandParameter="{Binding ProductoID}"
+                                                BackgroundColor="#EF4444"
+                                                TextColor="White"
+                                                CornerRadius="8"
+                                                WidthRequest="42"
+                                                HeightRequest="42"
+                                                Padding="0" />
+
+                                    </HorizontalStackLayout>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,98 @@
+## =========================================================================
+## .NET / C# / MSBuild Build Output & Intermediate Files
+## =========================================================================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+Generated\ Files/
+
+# MSBuild & Project user preferences
+*.user
+*.userosv
+*.suo
+*.userprefs
+*.usertasks
+*.sln.docstates
+*.slnx.user
+inventarioMauiApp2.csproj.user
+
+# NuGet restore artifacts and lock files
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.assets.json
+*.dgspec.json
+*.nuget.cache
+*.packagespec.json
+rider.project.model.nuget.info
+rider.project.restore.info
+
+## =========================================================================
+## .NET MAUI & Mobile Platform Artifacts
+## =========================================================================
+# Android packages & signatures
+*.apk
+*.aab
+*.idsig
+*.dex
+
+# Keystores & sensitive signing certificates
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Windows MSIX / AppX Packaging
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.msix
+*.appx
+*.msixbundle
+*.appxbundle
+
+## =========================================================================
+## IDE & Editor Configurations
+## =========================================================================
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.ncrunch*
+*.crunch*
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+## =========================================================================
+## Environment & Sensitive Configuration Files
+## =========================================================================
+.env
+.env.*
+*.local
+appsettings.*.local.json
+secrets.json
+
+## =========================================================================
+## OS & Temporary Files
+## =========================================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.temp
+*.log
+*.tlog
+*.cache
+emulator_screenshot*.png

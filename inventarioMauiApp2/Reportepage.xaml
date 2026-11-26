@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="inventarioMauiApp2.ReportePage"
+             Title="Dashboard de Inventario"
+             BackgroundColor="#0F172A">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ENCABEZADO -->
+        <Border Grid.Row="0"
+                BackgroundColor="#1E293B"
+                StrokeThickness="0"
+                Margin="12,10,12,6"
+                Padding="14">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12"/>
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="📊 DASHBOARD DE INVENTARIO"
+               TextColor="#38BDF8"
+               FontSize="17"
+               FontAttributes="Bold"/>
+                    <Label x:Name="LblServidorActivo"
+               Text="Reporte de inventario"
+               TextColor="#94A3B8"
+               FontSize="12"/>
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1"
+            Text="🔄 Actualizar"
+            Clicked="OnActualizarReporteClicked"
+            BackgroundColor="#0284C7"
+            TextColor="White"
+            FontSize="11"
+            CornerRadius="8"
+            HeightRequest="38"/>
+
+                <Button Grid.Column="2"
+            Text="🖨️ PDF"
+            Clicked="OnImprimirPdfClicked"
+            BackgroundColor="#059669"
+            TextColor="White"
+            FontSize="11"
+            CornerRadius="8"
+            HeightRequest="38"
+            Margin="6,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="1" Padding="12,0,12,16">
+            <VerticalStackLayout Spacing="12">
+
+                <!-- INDICADORES -->
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10">
+
+                    <Border Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="#1E293B"
+                            Stroke="#334155" Padding="12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="VALOR TOTAL"
+                                   TextColor="#94A3B8"
+                                   FontSize="11"/>
+                            <Label x:Name="LblValorTotal"
+                                   Text="RD$ 0.00"
+                                   TextColor="#34D399"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+                            <Label Text="Capital en almacén"
+                                   TextColor="#64748B"
+                                   FontSize="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="#1E293B"
+                            Stroke="#334155" Padding="12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="STOCK FÍSICO"
+                                   TextColor="#94A3B8"
+                                   FontSize="11"/>
+                            <Label x:Name="LblTotalUnidades"
+                                   Text="0 uds"
+                                   TextColor="#38BDF8"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+                            <Label Text="Total artículos"
+                                   TextColor="#64748B"
+                                   FontSize="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="#1E293B"
+                            Stroke="#334155" Padding="12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="VARIEDAD SKUs"
+                                   TextColor="#94A3B8"
+                                   FontSize="11"/>
+                            <Label x:Name="LblTotalProductos"
+                                   Text="0"
+                                   TextColor="#F8FAFC"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+                            <Label Text="Productos registrados"
+                                   TextColor="#64748B"
+                                   FontSize="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="#1E293B"
+                            Stroke="#334155" Padding="12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="ALERTAS SEMÁFORO"
+                                   TextColor="#94A3B8"
+                                   FontSize="11"/>
+                            <Label x:Name="LblStockBajo"
+                                   Text="0 críticos"
+                                   TextColor="#F87171"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+                            <Label Text="Agotados o ≤ 5 uds"
+                                   TextColor="#64748B"
+                                   FontSize="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- BARRAS POR CATEGORÍA -->
+                <Border BackgroundColor="#1E293B"
+                        StrokeThickness="0"
+                        Padding="14">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="📈 DISTRIBUCIÓN POR CATEGORÍA"
+                               TextColor="#38BDF8"
+                               FontSize="13"
+                               FontAttributes="Bold"/>
+
+                        <CollectionView x:Name="CvCategoriasResumen"
+                                        SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Spacing="4"
+                                                         Margin="0,4">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding CategoriaNombre}"
+                                                   TextColor="#F8FAFC"
+                                                   FontSize="13"
+                                                   FontAttributes="Bold"/>
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding ValorFormateado}"
+                                                   TextColor="#34D399"
+                                                   FontSize="12"/>
+                                        </Grid>
+
+                                        <ProgressBar Progress="{Binding Porcentaje}"
+                                                     ProgressColor="#38BDF8"
+                                                     BackgroundColor="#0F172A"
+                                                     HeightRequest="8"/>
+
+                                        <Label Text="{Binding DetalleItems}"
+                                               TextColor="#64748B"
+                                               FontSize="11"/>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- RANKING Y SEMÁFORO -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📋 RANKING DE INVENTARIO"
+                           TextColor="#38BDF8"
+                           FontSize="13"
+                           FontAttributes="Bold"/>
+
+                    <Label Text="🟢 Óptimo   🟡 Bajo   🔴 Agotado"
+                           TextColor="#94A3B8"
+                           FontSize="11"/>
+
+                    <CollectionView x:Name="CvReporteProductos"
+                                    SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="No hay datos disponibles."
+                                   TextColor="#64748B"
+                                   HorizontalOptions="Center"
+                                   Margin="0,20"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#1E293B"
+                                        Stroke="{Binding ColorEstadoBorde}"
+                                        StrokeThickness="1.5"
+                                        Margin="0,5"
+                                        Padding="12">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10"/>
+                                    </Border.StrokeShape>
+
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          RowDefinitions="Auto,Auto"
+                                          RowSpacing="6">
+
+                                        <VerticalStackLayout Grid.Row="0"
+                                                             Spacing="2">
+                                            <Label Text="{Binding Nombre}"
+                                                   TextColor="#F8FAFC"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"/>
+                                            <Label Text="{Binding CategoriaNombre}"
+                                                   TextColor="#94A3B8"
+                                                   FontSize="12"/>
+                                        </VerticalStackLayout>
+
+                                        <Border Grid.Row="0"
+                                                Grid.Column="1"
+                                                BackgroundColor="{Binding ColorEstadoFondo}"
+                                                Stroke="{Binding ColorEstadoBorde}"
+                                                Padding="10,4">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="6"/>
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding TextoEstado}"
+                                                   TextColor="{Binding ColorEstadoTexto}"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"/>
+                                        </Border>
+
+                                        <Label Grid.Row="1"
+                                               Text="{Binding CalculoDetalle}"
+                                               TextColor="#94A3B8"
+                                               FontSize="12"/>
+
+                                        <Label Grid.Row="1"
+                                               Grid.Column="1"
+                                               Text="{Binding ValorTotalFormateado}"
+                                               TextColor="#34D399"
+                                               FontSize="13"
+                                               FontAttributes="Bold"
+                                               HorizontalOptions="End"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
